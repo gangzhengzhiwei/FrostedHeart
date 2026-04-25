@@ -48,6 +48,7 @@ import com.teammoeg.frostedheart.content.town.buildings.hunting.HuntingCampBlock
 import com.teammoeg.frostedheart.content.town.buildings.mine.MineBaseBlockEntity;
 import com.teammoeg.frostedheart.content.town.buildings.mine.MineBlockEntity;
 import com.teammoeg.frostedheart.content.town.buildings.warehouse.WarehouseBlockEntity;
+import com.teammoeg.frostedheart.content.utility.corpse.CorpseBlockEntity;
 import com.teammoeg.frostedheart.content.utility.incinerator.GasVentTileEntity;
 import com.teammoeg.frostedheart.content.utility.incinerator.OilBurnerTileEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
@@ -96,11 +97,15 @@ public class FHBlockEntityTypes {
             "relic_chest", makeType(RelicChestTileEntity::new, FHBlocks.RELIC_CHEST::get)
     );
 
-
-
     /*public static final RegistryObject<TileEntityType<SteamCoreTileEntity>> STEAM_CORE = REGISTER.register(
             "steam_core", makeType(SteamCoreTileEntity::new, FHBlocks.steam_core)
     );*/
+    
+    public static final BlockEntityEntry<CorpseBlockEntity> CORPSE = REGISTRATE
+    		.blockEntity("corpse", CorpseBlockEntity::new)
+    		.validBlocks(FHBlocks.CORPSE_BLOCK, FHBlocks.FORZEN_CORPSE_BLOCK, FHBlocks.BROKEN_CORPSE_BLOCK, FHBlocks.FROZEN_BROKEN_CORPSE_BLOCK)
+    		.register();
+    
     public static final BlockEntityEntry<SteamCoreTileEntity> STEAM_CORE = REGISTRATE
         .blockEntity("steam_core", SteamCoreTileEntity::new)
         .instance(() -> HalfShaftInstance::new)

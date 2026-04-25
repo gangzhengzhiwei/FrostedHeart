@@ -68,6 +68,7 @@ import com.teammoeg.frostedheart.content.town.buildings.hunting.HuntingCampBlock
 import com.teammoeg.frostedheart.content.town.buildings.mine.MineBaseBlock;
 import com.teammoeg.frostedheart.content.town.buildings.mine.MineBlock;
 import com.teammoeg.frostedheart.content.town.buildings.warehouse.WarehouseBlock;
+import com.teammoeg.frostedheart.content.utility.corpse.CorpseBlock;
 import com.teammoeg.frostedheart.content.utility.incinerator.GasVentBlock;
 import com.teammoeg.frostedheart.content.utility.incinerator.OilBurnerBlock;
 import com.teammoeg.frostedheart.content.world.FHFeatures;
@@ -147,7 +148,44 @@ public class FHBlocks {
     static {
         REGISTRATE.setCreativeTab(FHTabs.NATURAL_BLOCKS);
     }
-
+    
+    //Corpse
+    public static final BlockEntry<CorpseBlock> CORPSE_BLOCK = REGISTRATE.block("corpse", CorpseBlock::new)
+    		.properties(p -> p.mapColor(MapColor.ICE).strength(0.3F).sound(SoundType.GRAVEL).noOcclusion())
+    		.tag(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON)
+    		.tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_PICKAXE)
+    		.lang("Corpse")
+    		.item()
+    		.build()
+    		.register();
+    
+    public static final BlockEntry<CorpseBlock> BROKEN_CORPSE_BLOCK = REGISTRATE.block("broken_corpse", CorpseBlock::new)
+    		.properties(p -> p.mapColor(MapColor.ICE).strength(0.3F).sound(SoundType.GRAVEL).noOcclusion())
+    		.tag(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON)
+    		.tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_PICKAXE)
+    		.lang("Broken Corpse")
+    		.item()
+    		.build()
+    		.register();
+    
+    public static final BlockEntry<CorpseBlock> FORZEN_CORPSE_BLOCK = REGISTRATE.block("frozen_corpse", CorpseBlock::new)
+    		.properties(p -> p.mapColor(MapColor.ICE).strength(0.3F).friction(0.98F).sound(SoundType.GLASS).noOcclusion())
+    		.tag(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON)
+    		.tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_PICKAXE)
+    		.lang("Frozen Corpse")
+    		.item()
+    		.build()
+    		.register();
+    
+    public static final BlockEntry<CorpseBlock> FROZEN_BROKEN_CORPSE_BLOCK = REGISTRATE.block("frozen_broken_corpse", CorpseBlock::new)
+    		.properties(p -> p.mapColor(MapColor.ICE).strength(0.3F).friction(0.98F).sound(SoundType.GLASS).noOcclusion())
+    		.tag(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON)
+    		.tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_PICKAXE)
+    		.lang("Frozen Broken Corpse")
+    		.item()
+    		.build()
+    		.register();
+    
     // thin_ice
     public static final BlockEntry<ThinIceBlock> THIN_ICE_BLOCK = REGISTRATE.block("thin_ice", ThinIceBlock::new)
             .properties(p -> p.mapColor(MapColor.ICE).friction(0.98F).randomTicks()
